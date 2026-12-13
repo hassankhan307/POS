@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F2F0E9;
+  --color-charcoal: #191919;
+  --color-orange: #FF5A1F;
+  --color-muted: #96958E;
+  --color-white: #FFFFFF;
+
+  --font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F2F0E9;
+    color: #191919;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Crisp industrial scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F2F0E9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #96958E;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #191919;
+  }
+}
+
+.font-display {
+  font-family: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thermal Receipt Perforated Edge */
+.receipt-edge-top {
+  background-image: linear-gradient(135deg, #F2F0E9 50%, transparent 50%),
+    linear-gradient(225deg, #F2F0E9 50%, transparent 50%);
+  background-position: top left;
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Print stylesheet: Only print the thermal receipt when active */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #thermal-receipt-print-area,
+  #thermal-receipt-print-area * {
+    visibility: visible !important;
+  }
+
+  #thermal-receipt-print-area {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 80mm !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
